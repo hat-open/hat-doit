@@ -1,4 +1,4 @@
-import js from '@eslint/js';
+import eslintJs from '@eslint/js';
 import globals from 'globals';
 import stylistic from '@stylistic/eslint-plugin';
 import tseslint from 'typescript-eslint';
@@ -36,8 +36,8 @@ const common = {
 };
 
 
-const jsConfig = [
-    js.configs.recommended,
+export const js = [
+    eslintJs.configs.recommended,
     common,
     {
         rules: {
@@ -47,8 +47,8 @@ const jsConfig = [
 ];
 
 
-const tsConfig = [
-    js.configs.recommended,
+export const ts = [
+    eslintJs.configs.recommended,
     ...tseslint.configs.recommended,
     common,
     {
@@ -61,6 +61,3 @@ const tsConfig = [
         }
     }
 ];
-
-
-export {jsConfig as js, tsConfig as ts};
