@@ -1,13 +1,10 @@
 from pathlib import Path
-import enum
-import importlib.resources
 import itertools
 import json
 import subprocess
 import typing
 
 from . import common
-from . import eslint as hat_doit_eslint
 
 
 def get_task_build_npm(src_dir: Path,
@@ -120,6 +117,10 @@ def build_npm(src_dir: Path,
         if dependencies:
             dst_conf['dependencies'] = dependencies
 
+        peer_dependencies = dependencies_package.get('peerDependencies')
+        if peer_dependencies:
+            dst_conf['peerDependencies'] = peer_dependencies
+
     common.rm_rf(build_dir)
     common.cp_r(src_dir, build_dir)
 
@@ -142,28 +143,6 @@ def build_npm(src_dir: Path,
                    check=True)
 
 
-class ESLintConf(enum.Enum):
-    JS = 'js'
-    TS = 'ts'
-
-
-def run_eslint(path: Path,
-               conf: ESLintConf = ESLintConf.JS):
-    if conf == ESLintConf.JS:
-        parser = 'espree'
-
-    elif conf == ESLintConf.TS:
-        parser = '@typescript-eslint/parser'
-
-    else:
-        raise ValueError('unsupported conf')
-
-    package = importlib.resources.files(hat_doit_eslint)
-    with importlib.resources.as_file(package /
-                                     f'{conf.value}.yaml') as conf_path:
-        subprocess.run(['npx', 'eslint',
-                        '--parser', parser,
-                        '--resolve-plugins-relative-to', '.',
-                        '-c', str(conf_path),
-                        str(path)],
-                       check=True)
+def run_eslint(path: Path):
+    subprocess.run(['npx', 'eslint', str(path)],
+                   check=True)

@@ -1,6 +1,7 @@
 .. _pydoit: https://pydoit.org
 .. _git repository: https://github.com/hat-open/hat-doit.git
 .. _PyPI project: https://pypi.org/project/hat-doit
+.. _npm package: https://www.npmjs.com/package/@hat-open/doit
 .. _Hat Open: https://hat-open.com
 .. _Končar Digital: https://www.koncar.hr/en
 
@@ -14,18 +15,16 @@ provides utility functions commonly used in definition of doit tasks.
 For more information see `git repository`_.
 
 
-Runtime requirements
---------------------
-
-* python >=3.10
-
-
 Install
 -------
 
-`hat-doit` is available as `PyPI project`_::
+`hat-doit` python library is available as `PyPI project`_::
 
     $ pip install hat-doit
+
+`hat-doit` JavaScript library is available as `npm package`_::
+
+    $ npm install @hat-open/doit
 
 
 Build

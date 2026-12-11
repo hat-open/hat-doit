@@ -1,6 +1,6 @@
 [project]
 name = "hat-doit"
-version = "0.17.2"
+version = "0.17.3"
 description = "Hat build utility functions"
 readme = "README.rst"
 requires-python = ">=3.10"
@@ -66,3 +66,6 @@ requires = [
     "tomli >=2.5.0; python_version<'3.11'",
     "watchdog >=6.0.0"
 ]
+
+[tool.hat-doit]
+build_wheel_task = "build_py"
