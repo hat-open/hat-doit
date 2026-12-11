@@ -66,3 +66,6 @@ requires = [
     "tomli >=2.5.0; python_version<'3.11'",
     "watchdog >=6.0.0"
 ]
+
+[tool.hat-doit]
+build_wheel_task = "build_py"
