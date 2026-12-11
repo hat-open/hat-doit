@@ -4,6 +4,7 @@ import importlib.resources
 import itertools
 import json
 import subprocess
+import typing
 
 from . import common
 from . import eslint as hat_doit_eslint
@@ -39,6 +40,7 @@ def build_npm(src_dir: Path,
               contributors: list[dict[str, str]] | None = None,
               type: str | None = "module",
               main: str | None = 'index.js',
+              exports: str | dict[str, typing.Any] | None = None,
               types: str | None = None,
               browser: str | None = None,
               bin: str | dict[str, str] | None = None,
@@ -91,6 +93,9 @@ def build_npm(src_dir: Path,
 
     if main is not None:
         dst_conf['main'] = main
+
+    if exports is not None:
+        dst_conf['exports'] = exports
 
     if types is not None:
         dst_conf['types'] = types
